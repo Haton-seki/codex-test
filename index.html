@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI勉強会のご案内</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #0b1020;
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.15), transparent 25%),
+        radial-gradient(circle at 80% 0%, rgba(167, 139, 250, 0.18), transparent 30%),
+        radial-gradient(circle at 40% 70%, rgba(94, 234, 212, 0.14), transparent 35%),
+        var(--bg);
+      font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .page {
+      width: min(960px, 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      position: relative;
+      height: clamp(260px, 32vw, 380px);
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.8), rgba(14, 165, 233, 0.85)),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80') center/cover;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.1), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.12), transparent 30%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.35);
+      color: #e0f2fe;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .badge::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e0f2fe, #67e8f9);
+      box-shadow: 0 0 0 6px rgba(103, 232, 249, 0.28);
+    }
+
+    .content {
+      padding: clamp(24px, 3vw, 32px) clamp(24px, 3vw, 40px) 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      background: rgba(8, 15, 30, 0.65);
+    }
+
+    .info-card {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.15), rgba(167, 139, 250, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e0f2fe;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .value span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        height: 240px;
+        padding: 20px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .value {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-label="AI勉強会の告知">
+    <section class="hero">
+      <div class="badge">AI Learning Session</div>
+    </section>
+    <section class="content">
+      <div class="info-card">
+        <div class="icon" aria-hidden="true">📌</div>
+        <div>
+          <div class="label">タイトル</div>
+          <div class="value">社内AIアップデート勉強会</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="icon" aria-hidden="true">🗓️</div>
+        <div>
+          <div class="label">開催日時</div>
+          <div class="value">2024年 7月 26日 (金) <span>15:00 – 17:00</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="icon" aria-hidden="true">📍</div>
+        <div>
+          <div class="label">場所</div>
+          <div class="value">第1会議室 &amp; オンライン（Teams配信）</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
